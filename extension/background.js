@@ -13,7 +13,7 @@ async function refreshBadge() {
       const enabled = await isEnabled();
       api.action.setBadgeText({ text: enabled ? "ON" : "OFF" });
       api.action.setBadgeBackgroundColor({ color: enabled ? "#2e9d4f" : "#c0392b" });
-      api.action.setTitle({ title: `cftest auto-grab: ${enabled ? "ON" : "OFF"} (click to toggle)` });
+      api.action.setTitle({ title: `Grab is ${enabled ? "ON" : "OFF"} (click to toggle)` });
 }
 
 

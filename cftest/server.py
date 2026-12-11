@@ -23,6 +23,7 @@ class GrabHandler(BaseHTTPRequestHandler):
             self.end_headers()
             return
         
+        clear_samples()
         save_samples(inputs, outputs)
 
         self.send_response(200)
