@@ -1,7 +1,7 @@
 [project]
 name = "cftest"
-version = "0.1.2"
-description = "CLI tool to grab and test Codeforces samples"
+version = "0.2.2"
+description = "CLI tool to grab and test Codeforces/Atcoder samples"
 requires-python=">=3.9"
 dependencies = []
 

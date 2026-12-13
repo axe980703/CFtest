@@ -1,5 +1,6 @@
 import os, sys, glob, subprocess, time, configparser
 from cftest import server
+from cftest.server import SAMPLES_DIR 
 
 
 CONFIG_PATH = os.path.expanduser("~/.config/cftest/config.ini")
@@ -37,8 +38,7 @@ def test_solution(sol_path):
     elif mode == "justrun":
         sol_path = os.path.splitext(sol_path)[0]
 
-    smpl_dir = server.get_samples_dir()
-    smpl_n = len(os.listdir(smpl_dir)) // 2
+    smpl_n = len(os.listdir(SAMPLES_DIR)) // 2
     
     for i in range(1, smpl_n + 1):
         if smpl_n > 1:
@@ -47,9 +47,8 @@ def test_solution(sol_path):
 
 
 def test_sample(smpl_n, sol_path):
-    smpl_dir = server.get_samples_dir() 
-    inp_path = os.path.join(smpl_dir, f"sample{smpl_n}.in")
-    out_path = os.path.join(smpl_dir, f"sample{smpl_n}.out")
+    inp_path = os.path.join(SAMPLES_DIR, f"sample{smpl_n}.in")
+    out_path = os.path.join(SAMPLES_DIR, f"sample{smpl_n}.out")
     
     with open(inp_path) as inp_file:
         result = subprocess.run(
@@ -58,7 +57,7 @@ def test_sample(smpl_n, sol_path):
             capture_output=True,
             text=True,
             timeout=4
-        )    
+        ) 
 
     got_output = result.stdout
     with open(out_path, "r") as out_file:
